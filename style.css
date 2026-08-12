@@ -1,0 +1,1178 @@
+/* =========================================================
+   GLOBAL
+========================================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    background: #f6f7f8;
+    color: #072635;
+}
+
+button,
+a {
+    font: inherit;
+}
+
+
+/* =========================================================
+   NAVBAR
+========================================================= */
+
+.navbar {
+    min-height: 72px;
+
+    margin: 18px;
+    padding: 10px 26px;
+
+    display: grid;
+
+    grid-template-columns:
+        220px
+        minmax(500px, 1fr)
+        330px;
+
+    align-items: center;
+
+    gap: 20px;
+
+    background: #ffffff;
+
+    border-radius: 70px;
+}
+
+
+/* =========================================================
+   BRAND LOGO
+========================================================= */
+
+.navbar-logo {
+    display: flex;
+    align-items: center;
+
+    min-width: 0;
+}
+
+.brand-logo {
+    display: block;
+
+    width: 210px;
+    max-width: 100%;
+
+    height: auto;
+
+    object-fit: contain;
+}
+
+
+/* =========================================================
+   NAVIGATION
+========================================================= */
+
+.navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 5px;
+
+    min-width: 0;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 11px 14px;
+
+    color: #072635;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    line-height: 1;
+
+    text-decoration: none;
+
+    white-space: nowrap;
+
+    border-radius: 30px;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.nav-item:hover {
+    background: #f6f7f8;
+}
+
+.nav-item.active {
+    background: #01f0d0;
+}
+
+.nav-icon {
+    display: block;
+
+    width: 16px;
+    height: 16px;
+
+    flex-shrink: 0;
+
+    object-fit: contain;
+}
+
+
+/* =========================================================
+   DOCTOR PROFILE
+========================================================= */
+
+.doctor-profile {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    min-width: 0;
+}
+
+.doctor-avatar {
+    width: 44px;
+    height: 44px;
+
+    flex-shrink: 0;
+}
+
+.doctor-avatar img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    border-radius: 50%;
+
+    object-fit: cover;
+}
+
+.doctor-info {
+    display: flex;
+    flex-direction: column;
+
+    gap: 2px;
+
+    min-width: 0;
+}
+
+.doctor-info strong {
+    overflow: hidden;
+
+    color: #072635;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.doctor-info span {
+    overflow: hidden;
+
+    color: #707070;
+
+    font-size: 12px;
+
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.doctor-divider {
+    width: 1px;
+    height: 38px;
+
+    margin: 0 3px;
+
+    flex-shrink: 0;
+
+    background: #ededed;
+}
+
+.navbar-icon-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 5px;
+
+    flex-shrink: 0;
+
+    border: none;
+
+    background: transparent;
+
+    cursor: pointer;
+}
+
+.navbar-icon-button img {
+    display: block;
+
+    width: 19px;
+    height: 19px;
+
+    object-fit: contain;
+}
+
+
+/* =========================================================
+   DASHBOARD
+========================================================= */
+
+.dashboard {
+    display: grid;
+
+    grid-template-columns:
+        320px
+        minmax(500px, 1fr)
+        360px;
+
+    align-items: start;
+
+    gap: 24px;
+
+    padding: 0 18px 24px;
+}
+
+.card,
+.patients-panel {
+    background: #ffffff;
+
+    border-radius: 16px;
+}
+
+.card {
+    padding: 20px;
+}
+
+.main-content,
+.patient-details {
+    display: flex;
+    flex-direction: column;
+
+    gap: 24px;
+
+    min-width: 0;
+}
+
+
+/* =========================================================
+   LEFT PATIENT PANEL
+========================================================= */
+
+.patients-panel {
+    min-height: 780px;
+
+    padding: 20px 0;
+
+    overflow: hidden;
+}
+
+.panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 20px 16px;
+
+    margin-bottom: 4px;
+}
+
+.panel-header h2 {
+    color: #072635;
+
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.icon-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 5px;
+
+    border: none;
+
+    background: transparent;
+
+    cursor: pointer;
+}
+
+.icon-button img {
+    display: block;
+
+    width: 18px;
+    height: 18px;
+
+    object-fit: contain;
+}
+
+#patients-list {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+}
+
+.patient-item {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    width: 100%;
+    min-height: 76px;
+
+    padding: 14px 20px;
+
+    border-radius: 0;
+}
+
+.active-patient {
+    background: #d8fcf7;
+}
+
+.patient-avatar {
+    width: 48px;
+    height: 48px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    object-fit: cover;
+}
+
+.patient-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+
+    gap: 4px;
+
+    min-width: 0;
+}
+
+.patient-info strong {
+    overflow: hidden;
+
+    color: #072635;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.patient-info span {
+    overflow: hidden;
+
+    color: #707070;
+
+    font-size: 14px;
+
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.patient-menu {
+    padding: 4px;
+
+    flex-shrink: 0;
+
+    color: #072635;
+
+    font-size: 18px;
+    line-height: 1;
+
+    border: none;
+
+    background: transparent;
+
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   SECTION TITLES
+========================================================= */
+
+.diagnosis-history > h2,
+.diagnostic-list > h2,
+.lab-results > h2 {
+    color: #072635;
+
+    font-size: 24px;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   BLOOD PRESSURE
+========================================================= */
+
+.blood-pressure-section {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        190px;
+
+    gap: 20px;
+
+    margin-top: 20px;
+
+    padding: 20px;
+
+    background: #f4f0fe;
+
+    border-radius: 12px;
+}
+
+.chart-area {
+    min-width: 0;
+    height: 300px;
+}
+
+.chart-area h3 {
+    margin-bottom: 4px;
+
+    color: #072635;
+
+    font-size: 18px;
+    font-weight: 700;
+}
+
+#bloodPressureChart {
+    width: 100% !important;
+    height: 260px !important;
+}
+
+
+/* =========================================================
+   PRESSURE SUMMARY
+========================================================= */
+
+.pressure-summary {
+    display: flex;
+    flex-direction: column;
+
+    justify-content: flex-start;
+
+    gap: 18px;
+}
+
+.pressure-item {
+    display: flex;
+    flex-direction: column;
+
+    gap: 5px;
+}
+
+.pressure-item + .pressure-item {
+    padding-top: 16px;
+
+    border-top: 1px solid #cbc8d4;
+}
+
+.pressure-title {
+    display: flex;
+    align-items: center;
+
+    gap: 7px;
+}
+
+.pressure-title strong {
+    color: #072635;
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.pressure-dot {
+    width: 10px;
+    height: 10px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+}
+
+.systolic-dot {
+    background: #e66fd2;
+}
+
+.diastolic-dot {
+    background: #8c6fe6;
+}
+
+.pressure-item p {
+    color: #072635;
+
+    font-size: 22px;
+    font-weight: 700;
+
+    line-height: 1.2;
+}
+
+.pressure-item > span {
+    color: #072635;
+
+    font-size: 13px;
+
+    line-height: 1.4;
+}
+
+
+/* =========================================================
+   VITAL CARDS
+========================================================= */
+
+.vital-cards {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 20px;
+
+    margin-top: 20px;
+}
+
+.vital-card {
+    min-height: 220px;
+
+    padding: 16px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    border-radius: 12px;
+}
+
+.respiratory-card {
+    background: #e0f3fa;
+}
+
+.temperature-card {
+    background: #ffe6e9;
+}
+
+.heart-card {
+    background: #ffe6f1;
+}
+
+.vital-icon {
+    width: 80px;
+    height: 80px;
+
+    margin-bottom: 16px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #ffffff;
+}
+
+.vital-icon img {
+    display: block;
+
+    width: 52px;
+    height: 52px;
+
+    object-fit: contain;
+}
+
+.vital-card p {
+    margin-bottom: 5px;
+
+    color: #072635;
+
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.vital-card strong {
+    display: block;
+
+    margin-bottom: 14px;
+
+    color: #072635;
+
+    font-size: 30px;
+    font-weight: 700;
+
+    line-height: 1.2;
+}
+
+.vital-card span {
+    margin-top: auto;
+
+    color: #072635;
+
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   PROFILE CARD
+========================================================= */
+
+.profile-card {
+    padding: 28px 20px 30px;
+
+    text-align: center;
+}
+
+#profile-image {
+    display: block;
+
+    width: 180px;
+    height: 180px;
+
+    margin: 0 auto 20px;
+
+    border-radius: 50%;
+
+    object-fit: cover;
+}
+
+#patient-name {
+    color: #072635;
+
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.profile-info {
+    display: flex;
+    flex-direction: column;
+
+    gap: 20px;
+
+    margin-top: 30px;
+
+    text-align: left;
+}
+
+.profile-info-row {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+}
+
+.profile-info-icon {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: #f6f7f8;
+}
+
+.profile-info-icon img {
+    display: block;
+
+    width: 20px;
+    height: 20px;
+
+    object-fit: contain;
+}
+
+.profile-info-text {
+    display: flex;
+    flex-direction: column;
+
+    gap: 3px;
+
+    min-width: 0;
+}
+
+.profile-info-text span {
+    color: #072635;
+
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.profile-info-text strong {
+    overflow-wrap: anywhere;
+
+    color: #072635;
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.show-info-button {
+    margin-top: 30px;
+
+    padding: 13px 28px;
+
+    color: #072635;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    border: none;
+    border-radius: 30px;
+
+    background: #01f0d0;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s ease;
+}
+
+.show-info-button:hover {
+    background: #00e2c3;
+}
+
+
+/* =========================================================
+   DIAGNOSTIC LIST
+========================================================= */
+
+.diagnostic-list {
+    padding: 20px;
+
+    overflow: hidden;
+}
+
+.diagnostic-table-wrapper {
+    width: 100%;
+
+    overflow-x: auto;
+}
+
+.diagnostic-list table {
+    width: 100%;
+
+    margin-top: 20px;
+
+    border-collapse: collapse;
+}
+
+.diagnostic-list thead {
+    background: #f6f7f8;
+}
+
+.diagnostic-list th,
+.diagnostic-list td {
+    padding: 14px 16px;
+
+    text-align: left;
+    vertical-align: middle;
+}
+
+.diagnostic-list th {
+    color: #072635;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.diagnostic-list td {
+    color: #072635;
+
+    font-size: 14px;
+}
+
+.diagnostic-list tbody tr {
+    border-bottom: 1px solid #eeeeee;
+}
+
+.diagnostic-list tbody tr:last-child {
+    border-bottom: none;
+}
+
+
+/* =========================================================
+   LAB RESULTS
+========================================================= */
+
+.lab-results {
+    padding: 20px;
+}
+
+#lab-results-list {
+    display: flex;
+    flex-direction: column;
+
+    gap: 5px;
+
+    margin-top: 16px;
+}
+
+.lab-result-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    min-height: 46px;
+
+    padding: 10px 12px;
+
+    color: #072635;
+
+    font-size: 14px;
+
+    border-radius: 6px;
+}
+
+.lab-result-item:hover {
+    background: #f6f7f8;
+}
+
+.download-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 5px;
+
+    flex-shrink: 0;
+
+    border: none;
+
+    background: transparent;
+
+    cursor: pointer;
+}
+
+.download-button img {
+    display: block;
+
+    width: 18px;
+    height: 18px;
+
+    object-fit: contain;
+}
+
+
+/* =========================================================
+   TABLE GLOBAL
+========================================================= */
+
+table {
+    width: 100%;
+
+    border-collapse: collapse;
+}
+
+
+/* =========================================================
+   ACCESSIBILITY
+========================================================= */
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid #072635;
+    outline-offset: 3px;
+}
+
+
+/* =========================================================
+   RESPONSIVE - TABLET / SMALL LAPTOP
+========================================================= */
+
+@media (max-width: 1250px) {
+
+    .navbar {
+        grid-template-columns:
+            180px
+            minmax(450px, 1fr)
+            270px;
+
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .brand-logo {
+        width: 170px;
+    }
+
+    .nav-item {
+        gap: 6px;
+
+        padding: 10px 10px;
+
+        font-size: 13px;
+    }
+
+    .doctor-info strong {
+        font-size: 13px;
+    }
+
+    .doctor-info span {
+        font-size: 11px;
+    }
+
+
+    .dashboard {
+        grid-template-columns:
+            280px
+            minmax(450px, 1fr);
+
+        gap: 20px;
+    }
+
+    .patient-details {
+        grid-column: 1 / -1;
+
+        display: grid;
+
+        grid-template-columns:
+            minmax(0, 1fr)
+            minmax(0, 1fr);
+
+        gap: 20px;
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVE - TABLET
+========================================================= */
+
+@media (max-width: 950px) {
+
+    .navbar {
+        grid-template-columns: 1fr auto;
+
+        border-radius: 25px;
+    }
+
+    .navbar-logo {
+        grid-column: 1;
+    }
+
+    .navigation {
+        grid-column: 1 / -1;
+        grid-row: 2;
+
+        order: 3;
+
+        flex-wrap: wrap;
+
+        padding-top: 8px;
+    }
+
+    .doctor-profile {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .patients-panel {
+        min-height: auto;
+    }
+
+    .patient-details {
+        grid-column: auto;
+
+        display: grid;
+
+        grid-template-columns:
+            minmax(0, 1fr)
+            minmax(0, 1fr);
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVE - MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+
+    .navbar {
+        margin: 10px;
+
+        padding: 16px;
+
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+
+        gap: 16px;
+
+        border-radius: 20px;
+    }
+
+    .navbar-logo {
+        justify-content: center;
+    }
+
+    .brand-logo {
+        width: 180px;
+        margin: 0 auto;
+    }
+
+    .navigation {
+        display: grid;
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 8px;
+    }
+
+    .nav-item {
+        justify-content: center;
+
+        padding: 12px 10px;
+    }
+
+    .doctor-profile {
+        justify-content: center;
+
+        flex-wrap: wrap;
+    }
+
+    .doctor-divider {
+        display: none;
+    }
+
+
+    .dashboard {
+        display: grid;
+
+        grid-template-columns: 1fr;
+
+        gap: 16px;
+
+        padding: 0 10px 20px;
+    }
+
+    .card {
+        padding: 16px;
+    }
+
+
+    .blood-pressure-section {
+        grid-template-columns: 1fr;
+
+        padding: 16px;
+    }
+
+    .pressure-summary {
+        display: grid;
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 16px;
+    }
+
+    .pressure-item + .pressure-item {
+        padding-top: 0;
+        padding-left: 16px;
+
+        border-top: none;
+        border-left: 1px solid #cbc8d4;
+    }
+
+
+    .vital-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .vital-card {
+        min-height: 200px;
+    }
+
+
+    .patient-details {
+        display: flex;
+        flex-direction: column;
+    }
+
+
+    .diagnostic-table-wrapper {
+        overflow-x: auto;
+    }
+
+    .diagnostic-list table {
+        min-width: 650px;
+    }
+}
+
+
+/* =========================================================
+   VERY SMALL MOBILE
+========================================================= */
+
+@media (max-width: 430px) {
+
+    .navigation {
+        grid-template-columns: 1fr;
+    }
+
+    .doctor-info {
+        display: none;
+    }
+
+    .profile-card {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    #profile-image {
+        width: 150px;
+        height: 150px;
+    }
+
+    .pressure-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .pressure-item + .pressure-item {
+        padding-top: 15px;
+        padding-left: 0;
+
+        border-top: 1px solid #cbc8d4;
+        border-left: none;
+    }
+}

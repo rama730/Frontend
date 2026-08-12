@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Tech.Care</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <!-- =========================================
+         NAVBAR
+    ========================================== -->
+    <header class="navbar">
+
+        <!-- LOGO -->
+        <div class="navbar-logo">
+
+            <img
+                src="assets/logo.svg"
+                alt="Tech.Care"
+                class="brand-logo"
+            >
+
+        </div>
+
+
+        <!-- NAVIGATION -->
+        <nav class="navigation">
+
+            <!-- Overview -->
+            <a href="#" class="nav-item">
+
+                <img
+                    src="assets/home.svg"
+                    alt=""
+                    class="nav-icon"
+                >
+
+                <span>
+                    Overview
+                </span>
+
+            </a>
+
+
+            <!-- Patients -->
+            <a
+                href="#"
+                class="nav-item active"
+            >
+
+                <img
+                    src="assets/patients.svg"
+                    alt=""
+                    class="nav-icon"
+                >
+
+                <span>
+                    Patients
+                </span>
+
+            </a>
+
+
+            <!-- Schedule -->
+            <a href="#" class="nav-item">
+
+                <img
+                    src="assets/calendar.svg"
+                    alt=""
+                    class="nav-icon"
+                >
+
+                <span>
+                    Schedule
+                </span>
+
+            </a>
+
+
+            <!-- Message -->
+            <a href="#" class="nav-item">
+
+                <img
+                    src="assets/message.svg"
+                    alt=""
+                    class="nav-icon"
+                >
+
+                <span>
+                    Message
+                </span>
+
+            </a>
+
+
+            <!-- Transactions -->
+            <a href="#" class="nav-item">
+
+                <img
+                    src="assets/transactions.svg"
+                    alt=""
+                    class="nav-icon"
+                >
+
+                <span>
+                    Transactions
+                </span>
+
+            </a>
+
+        </nav>
+
+
+        <!-- DOCTOR -->
+        <div class="doctor-profile">
+
+            <div class="doctor-avatar">
+
+                <img
+                    src="assets/doctor.png"
+                    alt="Dr. Jose Simmons"
+                >
+
+            </div>
+
+
+            <div class="doctor-info">
+
+                <strong>
+                    Dr. Jose Simmons
+                </strong>
+
+                <span>
+                    General Practitioner
+                </span>
+
+            </div>
+
+
+            <div class="doctor-divider"></div>
+
+
+            <!-- Settings -->
+            <button
+                class="navbar-icon-button"
+                aria-label="Settings"
+                type="button"
+            >
+
+                <img
+                    src="assets/settings.svg"
+                    alt=""
+                >
+
+            </button>
+
+
+            <!-- More -->
+            <button
+                class="navbar-icon-button"
+                aria-label="More options"
+                type="button"
+            >
+
+                <img
+                    src="assets/more.svg"
+                    alt=""
+                >
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =========================================
+         MAIN DASHBOARD
+    ========================================== -->
+    <main class="dashboard">
+
+
+        <!-- =====================================
+             LEFT COLUMN
+        ====================================== -->
+        <aside class="patients-panel">
+
+            <div class="panel-header">
+
+                <h2>
+                    Patients
+                </h2>
+
+                <button
+                    class="icon-button"
+                    aria-label="Search patients"
+                    type="button"
+                >
+
+                    <img
+                        src="assets/search.svg"
+                        alt=""
+                    >
+
+                </button>
+
+            </div>
+
+
+            <div id="patients-list">
+                <!-- Jessica Taylor loaded from API -->
+            </div>
+
+        </aside>
+
+
+
+        <!-- =====================================
+             CENTER COLUMN
+        ====================================== -->
+        <section class="main-content">
+
+
+            <!-- DIAGNOSIS HISTORY -->
+            <section class="card diagnosis-history">
+
+                <h2>
+                    Diagnosis History
+                </h2>
+
+
+                <!-- BLOOD PRESSURE -->
+                <div class="blood-pressure-section">
+
+
+                    <!-- CHART -->
+                    <div class="chart-area">
+
+                        <h3>
+                            Blood Pressure
+                        </h3>
+
+                        <canvas id="bloodPressureChart"></canvas>
+
+                    </div>
+
+
+                    <!-- BLOOD PRESSURE SUMMARY -->
+                    <div class="pressure-summary">
+
+
+                        <!-- SYSTOLIC -->
+                        <div class="pressure-item">
+
+                            <div class="pressure-title">
+
+                                <span class="pressure-dot systolic-dot"></span>
+
+                                <strong>
+                                    Systolic
+                                </strong>
+
+                            </div>
+
+                            <p id="systolic-value">
+                                --
+                            </p>
+
+                            <span id="systolic-level">
+                                --
+                            </span>
+
+                        </div>
+
+
+                        <!-- DIASTOLIC -->
+                        <div class="pressure-item">
+
+                            <div class="pressure-title">
+
+                                <span class="pressure-dot diastolic-dot"></span>
+
+                                <strong>
+                                    Diastolic
+                                </strong>
+
+                            </div>
+
+                            <p id="diastolic-value">
+                                --
+                            </p>
+
+                            <span id="diastolic-level">
+                                --
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================
+                     VITAL CARDS
+                ================================== -->
+                <div class="vital-cards">
+
+
+                    <!-- RESPIRATORY -->
+                    <div class="vital-card respiratory-card">
+
+                        <div class="vital-icon">
+
+                            <img
+                                src="assets/respiratory.svg"
+                                alt="Respiratory Rate"
+                            >
+
+                        </div>
+
+
+                        <p>
+                            Respiratory Rate
+                        </p>
+
+                        <strong id="respiratory-rate">
+                            --
+                        </strong>
+
+                        <span id="respiratory-level">
+                            --
+                        </span>
+
+                    </div>
+
+
+                    <!-- TEMPERATURE -->
+                    <div class="vital-card temperature-card">
+
+                        <div class="vital-icon">
+
+                            <img
+                                src="assets/temperature.svg"
+                                alt="Temperature"
+                            >
+
+                        </div>
+
+
+                        <p>
+                            Temperature
+                        </p>
+
+                        <strong id="temperature">
+                            --
+                        </strong>
+
+                        <span id="temperature-level">
+                            --
+                        </span>
+
+                    </div>
+
+
+                    <!-- HEART RATE -->
+                    <div class="vital-card heart-card">
+
+                        <div class="vital-icon">
+
+                            <img
+                                src="assets/heart.svg"
+                                alt="Heart Rate"
+                            >
+
+                        </div>
+
+
+                        <p>
+                            Heart Rate
+                        </p>
+
+                        <strong id="heart-rate">
+                            --
+                        </strong>
+
+                        <span id="heart-rate-level">
+                            --
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =====================================
+                 DIAGNOSTIC LIST
+            ====================================== -->
+            <section class="card diagnostic-list">
+
+                <h2>
+                    Diagnostic List
+                </h2>
+
+
+                <div class="diagnostic-table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Problem/Diagnosis
+                                </th>
+
+                                <th>
+                                    Description
+                                </th>
+
+                                <th>
+                                    Status
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="diagnostic-table">
+                            <!-- API data -->
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </section>
+
+
+
+        <!-- =====================================
+             RIGHT COLUMN
+        ====================================== -->
+        <aside class="patient-details">
+
+
+            <!-- =================================
+                 JESSICA PROFILE
+            ================================== -->
+            <section class="card profile-card">
+
+
+                <!-- API PROFILE IMAGE -->
+                <img
+                    id="profile-image"
+                    src=""
+                    alt="Jessica Taylor"
+                >
+
+
+                <!-- API NAME -->
+                <h2 id="patient-name">
+                    Jessica Taylor
+                </h2>
+
+
+
+                <!-- PROFILE INFORMATION -->
+                <div class="profile-info">
+
+
+                    <!-- DOB -->
+                    <div class="profile-info-row">
+
+                        <div class="profile-info-icon">
+
+                            <img
+                                src="assets/birth.svg"
+                                alt=""
+                            >
+
+                        </div>
+
+
+                        <div class="profile-info-text">
+
+                            <span>
+                                Date Of Birth
+                            </span>
+
+                            <strong id="dob">
+                                --
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- GENDER -->
+                    <div class="profile-info-row">
+
+                        <div class="profile-info-icon">
+
+                            <img
+                                src="assets/female.svg"
+                                alt=""
+                            >
+
+                        </div>
+
+
+                        <div class="profile-info-text">
+
+                            <span>
+                                Gender
+                            </span>
+
+                            <strong id="gender">
+                                --
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- CONTACT -->
+                    <div class="profile-info-row">
+
+                        <div class="profile-info-icon">
+
+                            <img
+                                src="assets/phone.svg"
+                                alt=""
+                            >
+
+                        </div>
+
+
+                        <div class="profile-info-text">
+
+                            <span>
+                                Contact Info.
+                            </span>
+
+                            <strong id="phone">
+                                --
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- EMERGENCY -->
+                    <div class="profile-info-row">
+
+                        <div class="profile-info-icon">
+
+                            <img
+                                src="assets/phone.svg"
+                                alt=""
+                            >
+
+                        </div>
+
+
+                        <div class="profile-info-text">
+
+                            <span>
+                                Emergency Contacts
+                            </span>
+
+                            <strong id="emergency-contact">
+                                --
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- INSURANCE -->
+                    <div class="profile-info-row">
+
+                        <div class="profile-info-icon">
+
+                            <img
+                                src="assets/insurance.svg"
+                                alt=""
+                            >
+
+                        </div>
+
+
+                        <div class="profile-info-text">
+
+                            <span>
+                                Insurance Provider
+                            </span>
+
+                            <strong id="insurance">
+                                --
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- VISUAL ONLY -->
+                <button
+                    class="show-info-button"
+                    type="button"
+                >
+                    Show All Information
+                </button>
+
+            </section>
+
+
+
+            <!-- =================================
+                 LAB RESULTS
+            ================================== -->
+            <section class="card lab-results">
+
+                <h2>
+                    Lab Results
+                </h2>
+
+                <div id="lab-results-list">
+                    <!-- API data -->
+                </div>
+
+            </section>
+
+        </aside>
+
+    </main>
+
+
+    <!-- YOUR JAVASCRIPT -->
+    <script src="app.js"></script>
+
+</body>
+
+</html>
